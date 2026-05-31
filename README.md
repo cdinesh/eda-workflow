@@ -11,6 +11,36 @@ The workflow follows a sequential process:
 
 This approach combines deterministic pandas-based analysis with LLM-powered interpretation.
 
+## Analysis Tools
+
+The workflow runs eight deterministic pandas analysis tools, each followed by an LLM observation step, then synthesis and a written report.
+
+| Step | Purpose | What it produces |
+|------|---------|------------------|
+| **profile_dataset** | Distributions | Row/column counts, numeric `describe()`, top categorical value counts |
+| **analyze_missingness** | Completeness | Per-column missing counts/%, high-missing columns, complete row count |
+| **validate_data_integrity** | Quality checks | Constant columns, placeholder/suspicious categorical values, empty strings |
+| **detect_temporal_anomalies** | Time-series sanity | Date ranges, parse failures, daily volume spikes on datetime columns |
+| **analyze_duplicates** | Uniqueness | Duplicate rows, per-column key uniqueness stats |
+| **compute_aggregates** | Segment metrics | Group-by mean/sum/count for low-cardinality categoricals |
+| **analyze_relationships** | Associations | Correlation matrix, strong pairs (\|r\| ≥ 0.5), strongest pair |
+| **detect_outliers** | Extreme values | IQR bounds, outlier count/%, min/max per numeric column |
+
+After analysis: **synthesize_findings** (LLM summary + recommendations) → **generate_report** writes:
+- `reports/eda_report.txt` — full plain-text dump
+- `reports/eda_executive_report.html` — CEO dashboard with KPI cards, tables, and charts (`reports/charts/*.png`)
+
+### Graph flow
+
+```
+profile_dataset → observe → analyze_missingness → observe → validate_data_integrity → observe
+→ detect_temporal_anomalies → observe → analyze_duplicates → observe → compute_aggregates → observe
+→ analyze_relationships → observe → detect_outliers → observe
+→ synthesize_findings → generate_report → END
+```
+
+You can extend the graph with additional nodes following the same pattern: pandas node → `extract_observations` → next tool.
+
 ## Setup
 
 ### Prerequisites
@@ -42,7 +72,12 @@ This approach combines deterministic pandas-based analysis with LLM-powered inte
    poetry install
    ```
    
-   This will install all dependencies with the exact versions specified in `poetry.lock`, ensuring consistency across all environments.
+   Or with pip:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   
+   This installs the workflow stack (LangGraph, LangChain, pandas) and **matplotlib** for chart generation in the HTML report.
 
 3. **Set up your OpenAI API key**:
    
@@ -53,7 +88,7 @@ This approach combines deterministic pandas-based analysis with LLM-powered inte
    
    **macOS/Linux**:
    ```bash
-   cp .env.example .env
+   cp .env .env
    ```
    
    Then edit `.env` and add your OpenAI API key:

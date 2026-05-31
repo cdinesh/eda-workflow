@@ -1,0 +1,70 @@
+# EDA Workflow Report
+
+## Analysis Results
+
+### Profile Dataset
+{'shape': {'rows': 9741, 'columns': 6}, 'columns': ['Transaction ID', 'Item', 'Quantity', 'Price Per Unit', 'Total Spent', 'Transaction Date'], 'dtypes': {'Transaction ID': 'object', 'Item': 'object', 'Quantity': 'float64', 'Price Per Unit': 'float64', 'Total Spent': 'float64', 'Transaction Date': 'object'}, 'numeric_columns': ['Quantity', 'Price Per Unit', 'Total Spent'], 'categorical_columns': ['Transaction ID', 'Item', 'Transaction Date'], 'numeric_summary': {'Quantity': {'count': 9741.0, 'mean': 2.9773123909249564, 'std': 1.3665100423830476, 'min': 1.0, '25%': 2.0, '50%': 3.0, '75%': 4.0, 'max': 5.0}, 'Price Per Unit': {'count': 9741.0, 'mean': 2.901498819423057, 'std': 1.217123638105411, 'min': 1.0, '25%': 2.0, '50%': 3.0, '75%': 4.0, 'max': 5.0}, 'Total Spent': {'count': 9741.0, 'mean': 8.449286520891079, 'std': 5.3070160792514365, 'min': 1.0, '25%': 4.0, '50%': 8.0, '75%': 12.0, 'max': 20.0}}, 'categorical_summary': {'Transaction ID': {'TXN_1961373': 1, 'TXN_4831525': 1, 'TXN_1228927': 1, 'TXN_6486912': 1, 'TXN_3447069': 1, 'TXN_8219298': 1, 'TXN_1010950': 1, 'TXN_6376329': 1, 'TXN_1897783': 1, 'TXN_2767034': 1}, 'Item': {'juice': 1499, 'coffee': 1165, 'cake': 1139, 'sandwich': 1131, 'smoothie': 1096, 'cookie': 1092, 'tea': 1089, 'salad': 910, 'unknown': 337, 'error': 283}, 'Transaction Date': {'2023-02-06': 491, '2023-06-16': 40, '2023-03-13': 39, '2023-07-24': 39, '2023-09-21': 39, '2023-07-21': 39, '2023-10-22': 37, '2023-08-07': 36, '2023-04-30': 36, '2023-11-23': 36}}}
+
+### Analyze Missingness
+{'total_rows': 9741, 'missing_count': {'Transaction ID': 0, 'Item': 0, 'Quantity': 0, 'Price Per Unit': 0, 'Total Spent': 0, 'Transaction Date': 0}, 'missing_percentage': {'Transaction ID': 0.0, 'Item': 0.0, 'Quantity': 0.0, 'Price Per Unit': 0.0, 'Total Spent': 0.0, 'Transaction Date': 0.0}, 'high_missing_columns': {}, 'complete_rows': 9741, 'complete_rows_pct': 100.0}
+
+### Validate Data Integrity
+{'total_rows': 9741, 'constant_columns': [], 'suspicious_value_counts': {'Item': 620}, 'empty_string_counts': {'Transaction ID': 0, 'Item': 0, 'Transaction Date': 0}}
+
+### Detect Temporal Anomalies
+{'datetime_columns': ['Transaction Date'], 'by_column': {'Transaction Date': {'min_date': '2023-01-01', 'max_date': '2023-12-31', 'invalid_parse_count': 0, 'unique_days': 365, 'median_transactions_per_day': 25.0, 'spike_dates': {'2023-02-06': 491}}}}
+
+### Analyze Duplicates
+{'total_rows': 9741, 'duplicate_row_count': 0, 'duplicate_row_pct': 0.0, 'columns_checked': ['Transaction ID'], 'column_duplicates': {'Transaction ID': {'unique_count': 9741, 'duplicate_row_count': 0, 'duplicate_row_pct': 0.0, 'is_unique_key': True}}}
+
+### Compute Aggregates
+{'group_columns': ['Item'], 'numeric_columns': ['Quantity', 'Price Per Unit', 'Total Spent'], 'by_group': {'Item': {'cake': {'Quantity': {'mean': 3.04, 'sum': 3467.0, 'count': 1139}, 'Price Per Unit': {'mean': 3.0, 'sum': 3417.0, 'count': 1139}, 'Total Spent': {'mean': 9.08, 'sum': 10341.0, 'count': 1139}}, 'coffee': {'Quantity': {'mean': 3.05, 'sum': 3551.0, 'count': 1165}, 'Price Per Unit': {'mean': 2.05, 'sum': 2387.0, 'count': 1165}, 'Total Spent': {'mean': 6.17, 'sum': 7184.0, 'count': 1165}}, 'cookie': {'Quantity': {'mean': 2.98, 'sum': 3249.0, 'count': 1092}, 'Price Per Unit': {'mean': 1.12, 'sum': 1224.0, 'count': 1092}, 'Total Spent': {'mean': 3.23, 'sum': 3526.0, 'count': 1092}}, 'error': {'Quantity': {'mean': 3.02, 'sum': 854.0, 'count': 283}, 'Price Per Unit': {'mean': 2.88, 'sum': 815.5, 'count': 283}, 'Total Spent': {'mean': 8.36, 'sum': 2364.5, 'count': 283}}, 'juice': {'Quantity': {'mean': 3.01, 'sum': 4505.0, 'count': 1499}, 'Price Per Unit': {'mean': 2.99, 'sum': 4480.5, 'count': 1499}, 'Total Spent': {'mean': 8.89, 'sum': 13324.0, 'count': 1499}}, 'salad': {'Quantity': {'mean': 2.53, 'sum': 2303.0, 'count': 910}, 'Price Per Unit': {'mean': 4.89, 'sum': 4448.0, 'count': 910}, 'Total Spent': {'mean': 12.17, 'sum': 11071.0, 'count': 910}}, 'sandwich': {'Quantity': {'mean': 3.03, 'sum': 3428.0, 'count': 1131}, 'Price Per Unit': {'mean': 3.96, 'sum': 4475.0, 'count': 1131}, 'Total Spent': {'mean': 11.92, 'sum': 13484.0, 'count': 1131}}, 'smoothie': {'Quantity': {'mean': 3.06, 'sum': 3353.0, 'count': 1096}, 'Price Per Unit': {'mean': 3.95, 'sum': 4324.0, 'count': 1096}, 'Total Spent': {'mean': 11.98, 'sum': 13132.0, 'count': 1096}}, 'tea': {'Quantity': {'mean': 3.05, 'sum': 3319.0, 'count': 1089}, 'Price Per Unit': {'mean': 1.59, 'sum': 1732.5, 'count': 1089}, 'Total Spent': {'mean': 4.7, 'sum': 5119.5, 'count': 1089}}, 'unknown': {'Quantity': {'mean': 2.89, 'sum': 973.0, 'count': 337}, 'Price Per Unit': {'mean': 2.85, 'sum': 960.0, 'count': 337}, 'Total Spent': {'mean': 8.19, 'sum': 2758.5, 'count': 337}}}}, 'top_groups_by_volume': {'Item': ['juice', 'coffee', 'cake', 'sandwich', 'smoothie']}}
+
+### Analyze Relationships
+{'numeric_columns': ['Quantity', 'Price Per Unit', 'Total Spent'], 'correlation_matrix': {'Quantity': {'Quantity': 1.0, 'Price Per Unit': -0.053, 'Total Spent': 0.655}, 'Price Per Unit': {'Quantity': -0.053, 'Price Per Unit': 1.0, 'Total Spent': 0.578}, 'Total Spent': {'Quantity': 0.655, 'Price Per Unit': 0.578, 'Total Spent': 1.0}}, 'strong_correlations': [{'column_1': 'Quantity', 'column_2': 'Total Spent', 'correlation': 0.655}, {'column_1': 'Price Per Unit', 'column_2': 'Total Spent', 'correlation': 0.578}], 'highest_correlation_pair': {'column_1': 'Quantity', 'column_2': 'Total Spent', 'correlation': 0.655}}
+
+### Detect Outliers
+{'total_rows': 9741, 'numeric_columns': ['Quantity', 'Price Per Unit', 'Total Spent'], 'method': 'IQR (1.5 × IQR beyond Q1/Q3)', 'by_column': {'Quantity': {'q1': 2.0, 'q3': 4.0, 'iqr': 2.0, 'lower_bound': -1.0, 'upper_bound': 7.0, 'outlier_count': 0, 'outlier_pct': 0.0}, 'Price Per Unit': {'q1': 2.0, 'q3': 4.0, 'iqr': 2.0, 'lower_bound': -1.0, 'upper_bound': 7.0, 'outlier_count': 0, 'outlier_pct': 0.0}, 'Total Spent': {'q1': 4.0, 'q3': 12.0, 'iqr': 8.0, 'lower_bound': -8.0, 'upper_bound': 24.0, 'outlier_count': 0, 'outlier_pct': 0.0}}, 'columns_with_outliers': []}
+
+## Observations
+
+### Profile Dataset
+- The 'Item' column shows a strong preference for 'juice' with 1499 transactions, while 'unknown' and 'error' categories indicate potential data quality issues that need addressing.
+- The 'Total Spent' has a wide range (min: 1, max: 20) with a mean of 8.45, suggesting a need to investigate high-value transactions for potential outliers.
+
+### Analyze Missingness
+- All columns are complete with no missing values, indicating high data quality for analysis.
+- With 100% complete rows, no data cleaning is necessary for missingness before proceeding to modeling or reporting.
+
+### Validate Data Integrity
+- The 'Item' column has 620 suspicious value counts, indicating potential data quality issues that need further investigation.
+- All key columns ('Transaction ID', 'Item', 'Transaction Date') are free of empty strings, suggesting good data completeness.
+
+### Detect Temporal Anomalies
+- The dataset covers a full year from 2023-01-01 to 2023-12-31 with no invalid date entries, indicating good data quality.
+- A significant spike in transactions occurred on 2023-02-06, which may require further investigation to understand the cause.
+
+### Analyze Duplicates
+- There are no duplicate rows in the dataset, indicating that 'Transaction ID' is a unique key and can be reliably used for data integrity in modeling and reporting.
+
+### Compute Aggregates
+- Juice has the highest total spent ($13,324) and quantity (4,505), indicating strong demand, while cookies have the lowest total spent ($3,526) and quantity (3,249), suggesting potential for improvement.
+- Salad has the highest average price per unit ($4.89) and total spent per transaction ($12.17), which may indicate a premium positioning that could be leveraged in marketing strategies.
+
+### Analyze Relationships
+- There is a strong positive correlation (0.655) between 'Quantity' and 'Total Spent', indicating that higher quantities lead to increased spending.
+- 'Price Per Unit' shows a moderate positive correlation (0.578) with 'Total Spent', suggesting that higher prices also contribute to total expenditure.
+
+### Detect Outliers
+- No outliers detected in any numeric columns (Quantity, Price Per Unit, Total Spent), indicating a clean dataset for these variables.
+- Consider reviewing the distribution of 'Total Spent' further, as its range is broad (lower_bound: -8.0, upper_bound: 24.0) despite no outliers.
+
+## Summary
+The analysis reveals a strong preference for 'juice' in transactions, with significant spending patterns and a notable spike in activity on February 6, 2023. However, data quality concerns exist in the 'Item' column, particularly with suspicious values, which warrant further investigation.
+
+## Recommendations
+- Investigate the suspicious values in the 'Item' column to identify and rectify potential data quality issues.
+- Analyze the spike in transactions on February 6, 2023, to understand the underlying causes and assess if it represents a trend or anomaly.
+- Consider marketing strategies to boost sales of lower-performing items like cookies, leveraging insights from the strong demand for juice and premium pricing of salad.
+- Explore the high-value transactions in 'Total Spent' to identify potential outliers and understand customer behavior better.
+- Utilize the positive correlations between 'Quantity' and 'Total Spent' to develop targeted promotions that encourage larger purchases.

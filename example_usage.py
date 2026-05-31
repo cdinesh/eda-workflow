@@ -48,8 +48,12 @@ results = workflow.get_results()
 analysis_steps = [
     ("profile_dataset", "Dataset Profile"),
     ("analyze_missingness", "Missingness Analysis"),
+    ("validate_data_integrity", "Data Integrity"),
+    ("detect_temporal_anomalies", "Temporal Anomalies"),
+    ("analyze_duplicates", "Duplicate Analysis"),
     ("compute_aggregates", "Aggregates Analysis"),
     ("analyze_relationships", "Relationships Analysis"),
+    ("detect_outliers", "Outlier Detection"),
 ]
 
 for step_key, step_title in analysis_steps:
@@ -86,3 +90,14 @@ if recommendations:
         print(f"  • {rec}")
 else:
     print("  (Not implemented yet)")
+
+print("\n" + "=" * 60)
+print("REPORTS")
+print("=" * 60)
+report_path = workflow.get_report_path()
+if report_path:
+    print(f"Plain text:  {report_path}")
+html_path = workflow.get_report_html_path()
+if html_path:
+    print(f"Executive HTML (tables + charts): {html_path}")
+    print("Open the HTML file in a browser for the CEO dashboard view.")
